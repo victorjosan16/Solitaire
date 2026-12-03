@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Google Play Games Services project id (Play Console, not a secret). -->
+    <string name="game_services_project_id" translatable="false">147304822561</string>
+</resources>

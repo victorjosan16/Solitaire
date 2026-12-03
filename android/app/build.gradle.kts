@@ -91,3 +91,9 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Google Play Games Services v2: automatic sign-in at launch
+    // (project id in res/values/games.xml).
+    implementation("com.google.android.gms:play-services-games-v2:20.1.2")
+}

@@ -29,6 +29,23 @@ class NovaApplication : Application() {
         }
     }
 
+    override fun onCreate() {
+        super.onCreate()
+        // Play Games Services v2 signs the player in automatically. Skipped in
+        // the ":gate" crash-report process; never allowed to stop the game.
+        if (!isGateProcess()) {
+            try {
+                com.google.android.gms.games.PlayGamesSdk.initialize(this)
+            } catch (_: Throwable) {
+            }
+        }
+    }
+
+    private fun isGateProcess(): Boolean {
+        val name = if (Build.VERSION.SDK_INT >= 28) Application.getProcessName() else null
+        return name?.endsWith(":gate") == true
+    }
+
     private fun report(context: Context, thread: Thread, error: Throwable): String {
         val sw = StringWriter()
         error.printStackTrace(PrintWriter(sw))
